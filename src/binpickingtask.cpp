@@ -1354,33 +1354,6 @@ void BinPickingTaskResource::InitializeZMQ(const double reinitializetimeout, con
 #endif
 }
 
-void BinPickingTaskResource::UpdateObjects(const std::string& objectname, const std::vector<DetectedObject>& detectedobjects, const std::string& resultstate, const std::string& unit, const double timeout)
-{
-    SetMapTaskParameters(_ss, _mapTaskParameters);
-    static const std::string command = "UpdateObjects";
-    _ss << GetJsonString("command", command) << ", ";
-    _ss << GetJsonString("tasktype", _tasktype) << ", ";
-    _ss << GetJsonString("objectname", objectname) << ", ";
-    _ss << GetJsonString("envstate") << ": [";
-    for (unsigned int i=0; i<detectedobjects.size(); i++) {
-        _ss << GetJsonString(detectedobjects[i]);
-        if (i!=detectedobjects.size()-1) {
-            _ss << ", ";
-        }
-    }
-    _ss << "], ";
-    if (resultstate.size() == 0) {
-        _ss << GetJsonString("detectionResultState") << ": {}, ";
-    }
-    else {
-        _ss << GetJsonString("detectionResultState") << ": " << resultstate << ", ";
-    }
-    _ss << GetJsonString("unit", unit);
-    _ss << "}";
-    rapidjson::Document d;
-    ExecuteCommand(_ss.str(), d, timeout); // need to check return code
-}
-
 void BinPickingTaskResource::AddPointCloudObstacle(const std::vector<float>&vpoints, const Real pointsize, const std::string& name,  const unsigned long long starttimestamp, const unsigned long long endtimestamp, const bool executionverification, const std::string& unit, int isoccluded, const std::string& locationName, const double timeout, bool clampToContainer, CropContainerMarginsXYZXYZPtr pCropContainerMargins, AddPointOffsetInfoPtr pAddPointOffsetInfo)
 {
     SetMapTaskParameters(_ss, _mapTaskParameters);
