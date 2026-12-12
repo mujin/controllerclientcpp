@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.87.0 (2026-12-12)
+
+- (BREAKING) Remove `BinPickingTaskResource::UpdateObjects`. The binpicking planning task does not have an `UpdateObjects` command anymore. Use robotbridges to update the detected objects.
+
 ## 0.86.1 (2026-11-26)
 
 - Drop the `jwttoken` cookie when the controller rejects a request as unauthorized, and retry a graph query once without it. Webstack may reject a request carrying a token it cannot accept even though basic auth is sent along with it, for example after a cluster failover moves the controller address to a controller that did not issue the token, which left the client failing until it was recreated.
