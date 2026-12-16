@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.86.2 (2026-12-16)
+
+- Declare `ResolveIpFromHostIfUnique` in `mujincontrollerclient.h` and export it, so applications can resolve a host to its IPv4 address the same way `ControllerClientInfo::GetURL` does.
+
 ## 0.86.1 (2026-11-26)
 
 - Drop the `jwttoken` cookie when the controller rejects a request as unauthorized, and retry a graph query once without it. Webstack may reject a request carrying a token it cannot accept even though basic auth is sent along with it, for example after a cluster failover moves the controller address to a controller that did not issue the token, which left the client failing until it was recreated.

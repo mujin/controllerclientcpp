@@ -1336,6 +1336,10 @@ MUJINCLIENT_API void ComputeZXYFromTransform(Real ZXY[3], const Transform &trans
 
 MUJINCLIENT_API void SerializeEnvironmentStateToJSON(const EnvironmentState& envstate, std::ostream& os);
 
+/// \brief Resolve host to an IPv4 address
+/// \return the address if host resolves to exactly one IPv4 address, otherwise an empty string
+MUJINCLIENT_API std::string ResolveIpFromHostIfUnique(const std::string& host);
+
 
 } // namespace mujinclient
 
